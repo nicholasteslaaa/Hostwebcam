@@ -1,0 +1,6 @@
+python-dotenv
+python-multipart
+opencv-python
+fastapi
+bcrypt
+socket
