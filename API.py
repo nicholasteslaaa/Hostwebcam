@@ -89,12 +89,7 @@ def login(username:str = Form(...), password:str = Form(...)):
     else:
         return {"Status":"Failed"}
     
-
-@app.post("/register")
-def register(username:str = Form(...), password:str = Form(...),repassword:str = Form(...)):
-    if (password != repassword):
-        return {"Status":"Password is not the same"}
-    
+def register(username:str , password):
     con = get_db()
     cur = con.cursor()
     
