@@ -3,4 +3,3 @@ python-multipart
 opencv-python
 fastapi
 bcrypt
-socket
