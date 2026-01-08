@@ -52,8 +52,13 @@ function App() {
   }
 
   function WebCam() {
-  const navigate = useNavigate();
-  let sessionUsername = sessionStorage.getItem("username");
+    const navigate = useNavigate();
+    let sessionUsername = sessionStorage.getItem("username");
+
+    const handleLogout = () => {
+      sessionStorage.clear();
+      navigate("/login");
+    };
 
     useEffect(() => {
       if (sessionUsername == null || sessionUsername === "") {
@@ -61,16 +66,23 @@ function App() {
       }
     }, [sessionUsername, navigate]);
 
-    // Return null or a loading state while the redirect happens
     if (!sessionUsername) return null;
 
     return (
       <div>
+        <button onClick={() => {
+          sessionStorage.clear();
+          navigate("/login");
+        }}>
+          Logout
+        </button>
+        
         <h1>Webcam, {sessionStorage.getItem("username")}</h1>
         <img src={`${API}/cam_feed`} width={640} />
       </div>
     );
   }
+
   function Login() {
     return (
       <div>
@@ -82,6 +94,8 @@ function App() {
           <br />
           <button type="submit">Login</button>
         </form>
+        <label htmlFor="registerButton">Dont Have an Account yet? </label>
+        <button type="button" name ="registerButton" onClick={() => {navigate("/register");}}>Register</button>
       </div>
     );
   }
@@ -99,17 +113,15 @@ function App() {
           <br />
           <button type="submit">Register</button>
         </form>
+
+        <label htmlFor="registerButton">Already Have an Account? </label>
+        <button type="button" name ="registerButton" onClick={() => {navigate("/login");}}>Login</button>
       </div>
     );
   }
 
   return (
     <>
-      <nav>
-        <Link to="/login">Login</Link> |{" "}
-        <Link to="/register">Register</Link>
-      </nav>
-
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />

@@ -91,8 +91,8 @@ def login(username:str = Form(...), password:str = Form(...)):
     
 
 @app.post("/register")
-def register(username:str = Form(...), password:str = Form(...),Repassword:str = Form(...)):
-    if (password != Repassword):
+def register(username:str = Form(...), password:str = Form(...),repassword:str = Form(...)):
+    if (password != repassword):
         return {"Status":"Password is not the same"}
     
     con = get_db()
@@ -103,10 +103,9 @@ def register(username:str = Form(...), password:str = Form(...),Repassword:str =
     
     if (not (result is None)):
         return {"Status":"Username Already Exist!"}
-    else:
-        cur.execute(f"INSERT INTO user_table(username,password) VALUES (?,?)",[username,bcrypt.hashpw(password.encode(),bcrypt.gensalt())])    
-        con.commit()
-        return {"Status":"Success"}
+    cur.execute(f"INSERT INTO user_table(username,password) VALUES (?,?)",[username,bcrypt.hashpw(password.encode(),bcrypt.gensalt())])    
+    con.commit()
+    return {"Status":"Success"}
 
 if __name__ == "__main__":
     import uvicorn
