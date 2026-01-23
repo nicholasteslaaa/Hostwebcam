@@ -34,7 +34,7 @@ def get_local_ip():
 
 ENV_PATH = "webcam-stream\.env"
 API_URL = f"http://{get_local_ip()}:8000"
-set_key(ENV_PATH, "VITE_API_URL", f"http://{get_local_ip()}:8000")
+set_key(ENV_PATH, "VITE_CAM1", f"http://{get_local_ip()}:8000")
 
 
 def table_exists(cur, table_name):
@@ -53,7 +53,7 @@ def generateFrame():
             break
         else:
             # Encode the frame as a JPEG
-            frame = cv2.flip(frame,1)
+            # frame = cv2.flip(frame,1)
             ret, buffer = cv2.imencode(".jpg", frame)
             frame_bytes = buffer.tobytes()
             
