@@ -6,16 +6,17 @@ import sqlite3
 import bcrypt
 import socket
 from dotenv import dotenv_values, set_key
+from webcam_manager import webcam_stream
 
 app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
 # It's better to define thecamera here, but ensure it's accessible
-camera = cv2.VideoCapture(0)
+camera = webcam_stream()
 
 def get_db():
     con = sqlite3.connect("db.sqlite3")
@@ -48,10 +49,9 @@ def table_exists(cur, table_name):
 
 def generateFrame():
     while True:
-        success, frame = camera.read()
-        if not success:
-            break
-        else:
+        frame = camera.get_frame()
+
+        if (frame is not None):
             # Encode the frame as a JPEG
             # frame = cv2.flip(frame,1)
             ret, buffer = cv2.imencode(".jpg", frame)
@@ -59,7 +59,7 @@ def generateFrame():
             
             # Use the multipart/x-mixed-replace format
             yield (b'--frame\r\n'
-                   b'Content-Type: image/jpeg\r\n\r\n' + frame_bytes + b'\r\n')
+                b'Content-Type: image/jpeg\r\n\r\n' + frame_bytes + b'\r\n')
 
 # FIX: Added @ and removed the gap between decorator and function
 @app.get("/cam_feed")
